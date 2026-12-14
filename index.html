@@ -4,185 +4,518 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UMICHA WORLD</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
-:root{--gold:#d6b779;--cream:#f5ead7;--dark:#090b0e}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--dark);color:var(--cream);font-family:Montserrat,sans-serif}
-button{font-family:inherit;cursor:pointer}
-header{position:fixed;top:0;left:0;width:100%;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 7%;background:rgba(5,7,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid #8e754333}
-.logo{font:600 25px 'Cormorant Garamond',serif;color:var(--gold);letter-spacing:3px}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav button{border:0;background:none;color:#eee;font-size:10px;letter-spacing:1px}
-nav button:hover{color:var(--gold)}
-main{padding-top:75px}
-.page{display:none;min-height:calc(100vh - 75px)}
-.page.active{display:block;animation:fade .5s}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.hero{min-height:calc(100vh - 75px);display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:linear-gradient(#0008,#000b),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover}
-.hero-content{max-width:800px}
-.eyebrow{color:var(--gold);letter-spacing:5px;font-size:10px}
-.hero h1{font:600 clamp(55px,10vw,105px)/1.05 'Cormorant Garamond',serif;letter-spacing:5px;margin:22px 0}
-.hero p{font-size:13px;line-height:2;color:#ddd;max-width:550px;margin:0 auto 30px}
-.gold-btn,.outline-btn{padding:14px 23px;letter-spacing:2px;font-size:10px;transition:.3s}
-.gold-btn{background:var(--gold);color:#111;border:1px solid var(--gold)}
-.gold-btn:hover{background:transparent;color:var(--gold)}
-.outline-btn{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.outline-btn:hover{background:var(--gold);color:#111}
-.section{padding:65px 7%;max-width:1500px;margin:auto}
-.section-head{text-align:center;margin-bottom:40px}
-.section-head h2{font:600 45px 'Cormorant Garamond',serif;color:var(--gold);margin:12px 0}
-.section-head p{color:#aaa;font-size:12px;line-height:1.8}
-.destination-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.destination{height:330px;position:relative;overflow:hidden;cursor:pointer;background-size:cover;background-position:center;border:1px solid #d6b77933;transition:.4s}
-.destination:hover{transform:translateY(-6px);border-color:var(--gold)}
-.destination:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#000d)}
-.destination-info{position:absolute;z-index:1;bottom:25px;left:25px}
-.destination-info h3{font:600 35px 'Cormorant Garamond',serif}
-.destination-info p{font-size:10px;color:var(--gold);letter-spacing:2px;margin-top:5px}
-.country-hero,.landmark-hero{min-height:calc(100vh - 75px);background-size:cover;background-position:center;display:flex;align-items:center;padding:8%;position:relative}
-.country-hero:before,.landmark-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000e,#0003)}
-.country-content,.landmark-content{position:relative;max-width:600px}
-.country-content h1,.landmark-content h1{font:600 clamp(48px,8vw,85px) 'Cormorant Garamond',serif;margin:15px 0}
-.country-content p,.landmark-content p{font-size:13px;line-height:2;color:#e3ded5;margin-bottom:25px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.passport{max-width:850px;margin:25px auto;padding:35px;background:#17211f;border:5px double #bda16c;box-shadow:0 15px 60px #000}
-.passport-top{text-align:center;border-bottom:1px solid #bda16c;padding-bottom:25px}
-.passport-top h2{font:600 39px 'Cormorant Garamond',serif;color:#d6b779}
-.passport-top p{font-size:10px;letter-spacing:3px;margin-top:8px}
-.passport-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:25px}
-.stamp{border:1px dashed #a78d5e;min-height:125px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:15px}
-.stamp strong{font:600 25px 'Cormorant Garamond',serif}
-.stamp small{font-size:9px;color:#bca77f;margin-top:8px;letter-spacing:1px}
-.stamp.done{background:#d6b7791f;border:1px solid var(--gold)}
-.stamp-icon{font-size:25px;color:var(--gold)}
-.letter{max-width:750px;margin:25px auto;padding:45px 35px;background:#eee3d0;color:#332a20;box-shadow:0 20px 60px #000;font-family:'Cormorant Garamond',serif}
-.letter h2{font-size:42px;color:#876a3e;margin-bottom:25px}
-.letter p{font-size:21px;line-height:1.8;margin-bottom:18px}
-.letter .signature{text-align:right;color:#876a3e;font-size:27px}
-.back-btn{margin:25px 7%}
-footer{text-align:center;padding:30px 15px;color:#777;font-size:10px;letter-spacing:2px;border-top:1px solid #282828}
-@media(max-width:750px){
-header{padding:12px 4%;align-items:flex-start;gap:12px;flex-direction:column}
-nav{gap:13px}nav button{font-size:9px}
-.logo{font-size:22px}main{padding-top:100px}
-.page{min-height:calc(100vh - 100px)}
-.hero{min-height:calc(100vh - 100px)}
-.destination-grid{grid-template-columns:1fr}
-.destination{height:290px}
-.passport{margin:20px 4%;padding:20px}
-.passport-grid{gap:9px}
-.stamp strong{font-size:19px}
-.letter{margin:20px 4%;padding:28px 22px}
-.letter p{font-size:18px}
-.country-hero,.landmark-hero{min-height:calc(100vh - 100px);padding:8% 6%}
+
+:root {
+  --gold: #d6b779;
+  --dark: #090b0e;
+  --cream: #f5ead7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(5,7,9,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #d6b77944;
+  padding: 16px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  color: var(--gold);
+  font: 600 26px 'Cormorant Garamond', serif;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  color: white;
+  background: none;
+  border: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+nav button:hover {
+  color: var(--gold);
+}
+
+main {
+  padding-top: 75px;
+}
+
+.page {
+  display: none;
+  min-height: calc(100vh - 75px);
+}
+
+.page.active {
+  display: block;
+  animation: appear .45s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(8px)}
+  to {opacity: 1; transform: translateY(0)}
+}
+
+.hero {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 20px;
+  background:
+    linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.78)),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font: 600 clamp(55px,10vw,105px)/1.05 'Cormorant Garamond', serif;
+  letter-spacing: 5px;
+  margin: 22px 0;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 550px;
+  margin: 0 auto 30px;
+}
+
+.gold-btn, .outline-btn {
+  padding: 14px 23px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.gold-btn {
+  background: var(--gold);
+  color: #111;
+  border: 1px solid var(--gold);
+}
+
+.gold-btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.outline-btn {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.outline-btn:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+.section {
+  max-width: 1450px;
+  margin: auto;
+  padding: 65px 7%;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-head h2 {
+  color: var(--gold);
+  font: 600 45px 'Cormorant Garamond', serif;
+  margin: 12px 0;
+}
+
+.section-head p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.destination {
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #d6b77944;
+  transition: .3s;
+}
+
+.destination:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.destination::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%,rgba(0,0,0,.88));
+}
+
+.destination-info {
+  position: absolute;
+  z-index: 2;
+  bottom: 24px;
+  left: 24px;
+}
+
+.destination-info h3 {
+  font: 600 35px 'Cormorant Garamond',serif;
+}
+
+.destination-info p {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.country-hero, .landmark-hero {
+  min-height: calc(100vh - 75px);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  position: relative;
+}
+
+.country-hero::before, .landmark-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.18));
+}
+
+.country-content, .landmark-content {
+  position: relative;
+  max-width: 620px;
+}
+
+.country-content h1, .landmark-content h1 {
+  font: 600 clamp(48px,8vw,85px) 'Cormorant Garamond',serif;
+  margin: 15px 0;
+}
+
+.country-content p, .landmark-content p {
+  color: #eee;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.passport {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 35px;
+  background: #17211f;
+  border: 5px double #bda16c;
+  box-shadow: 0 15px 60px #000;
+}
+
+.passport-top {
+  text-align: center;
+  border-bottom: 1px solid #bda16c;
+  padding-bottom: 25px;
+}
+
+.passport-top h2 {
+  color: var(--gold);
+  font: 600 39px 'Cormorant Garamond',serif;
+}
+
+.passport-top p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.stamp {
+  min-height: 125px;
+  border: 1px dashed #a78d5e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 15px;
+}
+
+.stamp strong {
+  font: 600 25px 'Cormorant Garamond',serif;
+}
+
+.stamp small {
+  color: #bca77f;
+  font-size: 9px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+.stamp.done {
+  background: #d6b77922;
+  border: 1px solid var(--gold);
+}
+
+.stamp-icon {
+  font-size: 24px;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+.letter {
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 45px 35px;
+  background: #eee3d0;
+  color: #332a20;
+  font-family: 'Cormorant Garamond',serif;
+}
+
+.letter h2 {
+  color: #876a3e;
+  font-size: 42px;
+  margin-bottom: 25px;
+}
+
+.letter p {
+  font-size: 21px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.signature {
+  text-align: right;
+  color: #876a3e;
+  font-size: 27px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-top: 1px solid #282828;
+}
+
+@media(max-width:750px) {
+  header {
+    padding: 12px 4%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo {font-size: 22px}
+  nav {gap: 13px}
+  nav button {font-size: 9px}
+  main {padding-top: 100px}
+
+  .page {min-height: calc(100vh - 100px)}
+  .hero {min-height: calc(100vh - 100px)}
+  .destination-grid {grid-template-columns: 1fr}
+  .destination {height: 290px}
+
+  .country-hero, .landmark-hero {
+    min-height: calc(100vh - 100px);
+    padding: 8% 6%;
+  }
+
+  .passport {
+    margin: 20px 4%;
+    padding: 20px;
+  }
+
+  .passport-grid {gap: 9px}
+  .stamp strong {font-size: 19px}
+
+  .letter {
+    margin: 20px 4%;
+    padding: 28px 22px;
+  }
+
+  .letter p {font-size: 18px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">✦ UMICHA WORLD</div>
-<nav>
-<button onclick="showPage('home')">BOSH SAHIFA</button>
-<button onclick="showPage('travels')">SAYOHATLAR</button>
-<button onclick="showPage('passport')">PASPORT</button>
-<button onclick="showPage('letter')">MAKTUB</button>
-</nav>
+  <div class="logo">✦ UMICHA WORLD</div>
+  <nav>
+    <button data-page="home">BOSH SAHIFA</button>
+    <button data-page="travels">SAYOHATLAR</button>
+    <button data-page="passport">PASPORT</button>
+    <button data-page="letter">MAKTUB</button>
+  </nav>
 </header>
 
 <main>
 
 <section id="home" class="page active">
-<div class="hero">
-<div class="hero-content">
-<div class="eyebrow">A WORLD MADE OF DREAMS</div>
-<h1>UMICHA<br>WORLD</h1>
-<p>Har bir sayohat yangi hikoya, har bir manzil yangi xotira. Bu kichik dunyo sening eng go‘zal orzularing uchun yaratildi.</p>
-<button class="gold-btn" onclick="showPage('travels')">SAYOHATNI BOSHLASH ✦</button>
-</div>
-</div>
-<div class="section">
-<div class="section-head">
-<div class="eyebrow">YOUR JOURNEY BEGINS HERE</div>
-<h2>Orzular xaritasi</h2>
-<p>Dunyoning go‘zal manzillari seni kutmoqda.</p>
-</div>
-<div id="homeGrid" class="destination-grid"></div>
-</div>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A WORLD MADE OF DREAMS</div>
+      <h1>UMICHA<br>WORLD</h1>
+      <p>Har bir sayohat yangi hikoya, har bir manzil yangi xotira. Bu kichik dunyo sening eng go‘zal orzularing uchun yaratildi.</p>
+      <button class="gold-btn" data-page="travels">SAYOHATNI BOSHLASH ✦</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div class="eyebrow">YOUR JOURNEY BEGINS HERE</div>
+      <h2>Orzular xaritasi</h2>
+      <p>Dunyoning go‘zal manzillari seni kutmoqda.</p>
+    </div>
+    <div id="homeGrid" class="destination-grid"></div>
+  </div>
 </section>
 
 <section id="travels" class="page">
-<div class="section">
-<div class="section-head">
-<div class="eyebrow">EXPLORE THE WORLD</div>
-<h2>Sayohat yo‘nalishlari</h2>
-<p>Bir manzilni tanla va uning hikoyasini kashf et.</p>
-</div>
-<div id="travelGrid" class="destination-grid"></div>
-</div>
+  <div class="section">
+    <div class="section-head">
+      <div class="eyebrow">EXPLORE THE WORLD</div>
+      <h2>Sayohat yo‘nalishlari</h2>
+      <p>Bir mamlakatni tanla va uning hikoyasini kashf et.</p>
+    </div>
+    <div id="travelGrid" class="destination-grid"></div>
+  </div>
 </section>
 
 <section id="country" class="page">
-<div id="countryHero" class="country-hero">
-<div class="country-content">
-<div class="eyebrow">YOUR NEXT DESTINATION</div>
-<h1 id="countryName"></h1>
-<p id="countryDescription"></p>
-<div class="actions">
-<button class="gold-btn" onclick="openLandmark()">PASPORTGA MUHR QO‘Y ✦</button>
-<button class="outline-btn" onclick="showPage('travels')">ORTGA</button>
-</div>
-</div>
-</div>
+  <div id="countryHero" class="country-hero">
+    <div class="country-content">
+      <div class="eyebrow">YOUR NEXT DESTINATION</div>
+      <h1 id="countryName"></h1>
+      <p id="countryDescription"></p>
+      <div class="actions">
+        <button class="gold-btn" id="stampButton">PASPORTGA MUHR QO‘Y ✦</button>
+        <button class="outline-btn" data-page="travels">ORTGA</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="landmark" class="page">
-<div id="landmarkHero" class="landmark-hero">
-<div class="landmark-content">
-<div class="eyebrow">A BEAUTIFUL PLACE TO REMEMBER</div>
-<h1 id="landmarkName"></h1>
-<p id="landmarkDescription"></p>
-<div class="actions">
-<button class="gold-btn" onclick="stampCountry()">MUHRNI TASDIQLASH ✓</button>
-<button class="outline-btn" onclick="showPage('passport')">PASPORTIMNI KO‘RISH</button>
-</div>
-</div>
-</div>
+  <div id="landmarkHero" class="landmark-hero">
+    <div class="landmark-content">
+      <div class="eyebrow">A BEAUTIFUL PLACE TO REMEMBER</div>
+      <h1 id="landmarkName"></h1>
+      <p id="landmarkDescription"></p>
+      <div class="actions">
+        <button class="gold-btn" data-page="passport">PASPORTIMNI KO‘RISH</button>
+        <button class="outline-btn" data-page="travels">SAYOHATLARGA QAYTISH</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="passport" class="page">
-<div class="section">
-<div class="section-head">
-<div class="eyebrow">YOUR TRAVEL MEMORIES</div>
-<h2>Sayohat pasporti</h2>
-<p>Har bir muhr — yangi bir xotira.</p>
-</div>
-<div class="passport">
-<div class="passport-top">
-<div style="font-size:35px">✦</div>
-<h2>TRAVEL PASSPORT</h2>
-<p>TRAVELER: UMICHA</p>
-<p>THE WORLD IS YOURS</p>
-</div>
-<div id="passportGrid" class="passport-grid"></div>
-</div>
-</div>
+  <div class="section">
+    <div class="section-head">
+      <div class="eyebrow">YOUR TRAVEL MEMORIES</div>
+      <h2>Umichaning sayohat pasporti</h2>
+      <p>Har бир muhr — янги бир хотира.</p>
+    </div>
+
+    <div class="passport">
+      <div class="passport-top">
+        <div style="font-size:35px">✦</div>
+        <h2>TRAVEL PASSPORT</h2>
+        <p>TRAVELER: UMICHA</p>
+        <p>THE WORLD IS YOURS</p>
+      </div>
+      <div id="passportGrid" class="passport-grid"></div>
+    </div>
+  </div>
 </section>
+
 <section id="letter" class="page">
-<div class="section">
-<div class="section-head">
-<div class="eyebrow">A LITTLE SURPRISE</div>
-<h2>Maxsus maktub</h2>
-</div>
-<div class="letter">
-<h2>Umichaga...</h2>
-<p>Ba'zi sovg‘alar oddiy buyum emas. Ular ichida e'tibor, samimiyat va chiroyli niyat yashiringan bo‘ladi.</p>
-<p>Bu kichik dunyo senga ataldi. Undagi har bir mamlakat — bir orzu, har bir manzil — yangi bir hikoya.</p>
-<p>Umid qilamanki, bir kun kelib bu sahifalardagi joylarni haqiqatan ham ko‘rish nasib etadi. Dunyoning eng go‘zal manzillari seni kutmoqda!</p>
-<p class="signature">Senga eng yaxshi tilaklar bilan ✦</p>
-</div>
-</div>
+  <div class="section">
+    <div class="section-head">
+      <div class="eyebrow">A LITTLE SURPRISE</div>
+      <h2>Maxsus maktub</h2>
+    </div>
+
+    <div class="letter">
+      <h2>Umichaga...</h2>
+      <p>Ba'zi sovg‘alar oddiy buyum emas. Ularning ichida e'tibor, samimiyat va chiroyli niyat yashиринган бўлади.</p>
+      <p>Bu kichik dunyo senga ataldi. Undagi har bir mamlakat — bir orzu, har bir manzil — yangi bir hikoya.</p>
+      <p>Umid qilamanki, bir kun kelib bu sahifalardagi joylarni haqiqatan ham ko‘rish nasib etadi. Dunyoning eng go‘zal manzillari seni kutmoqda!</p>
+      <p class="signature">Eng yaxshi tilaklar bilan ✦</p>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -190,132 +523,147 @@ nav{gap:13px}nav button{font-size:9px}
 <footer>✦ UMICHA WORLD · MADE WITH CARE ✦</footer>
 
 <script>
+"use strict";
+
 const countries = {
-turkey:{
-name:"Turkiya",tag:"ISTANBUL · CAPPADOCIA",
-image:"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1800&q=85",
-description:"Sharq va G‘arb uchrashadigan, tarix va go‘zallik uyg‘unlashgan mamlakat. Istanbul ko‘chalari va Kapadokiyaning sehrli manzaralari seni kutmoqda.",
-place:"Ayasofya — Istanbul",
-placeImage:"https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1800&q=85",
-placeDescription:"Istanbulning eng mashhur tarixiy obidalaridan biri. Asrlar davomida turli davrlar tarixini o‘zida saqlab kelayotgan betakror maskan."
-},
-germany:{
-name:"Germaniya",tag:"BERLIN · BAVARIA",
-image:"https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1800&q=85",
-description:"Tarixiy shaharlar, ajoyib arxitektura va betakror tabiat. Germaniya o‘zining madaniyati va go‘zal manzaralari bilan hayratga soladi.",
-place:"Neuschwanstein qal'asi",
-placeImage:"https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1800&q=85",
-placeDescription:"Bavariya tog‘lari orasida joylashgan ertaknamo qal'a. Uning manzarasi xuddi ertaklar olamidan olingandek."
-},
-spain:{
-name:"Ispaniya",tag:"BARCELONA · MADRID",
-image:"https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1800&q=85",
-description:"Quyoshli ko‘chalar, rang-barang me'morchilik va iliq O‘rta yer dengizi muhiti. Ispaniya har bir sayohatchiga o‘zgacha taassurot beradi.",
-place:"Sagrada Familia — Barselona",
-placeImage:"https://images.unsplash.com/photo-1583779457094-ab6f5f4a3f2c?auto=format&fit=crop&w=1800&q=85",
-placeDescription:"Antoni Gaudi loyihalashtirgan mashhur bazilika. Uning betakror me'morchiligi Barselonaning eng taniqli ramzlaridan biridir."
-},
-france:{
-name:"Fransiya",tag:"PARIS · EIFFEL",
-image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=85",
-description:"Romantika, san'at va nafis me'morchilik mamlakati. Parijning go‘zal ko‘chalari va tarixiy obidalari o‘ziga maftun etadi.",
-place:"Eyfel minorasi — Parij",
-placeImage:"https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1800&q=85",
-placeDescription:"Parijning eng mashhur ramzi. Shahar manzarasini tomosha qilish uchun dunyodagi eng taniqli joylardan biri."
-},
-greece:{
-name:"Gretsiya",tag:"SANTORINI · ATHENS",
-image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=85",
-description:"Moviy dengiz, oppoq uylar va qadimiy tarix. Gretsiya o‘zining orollari va betakror quyosh botishi bilan mashhur.",
-place:"Santorini oroli",
-placeImage:"https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=85",
-placeDescription:"Oq uylar, moviy gumbazlar va Egey dengizining go‘zal manzarasi bilan mashhur orol."
-},
-switzerland:{
-name:"Shveytsariya",tag:"ALPS · LUCERNE",
-image:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=85",
-description:"Qorli tog‘lar, tiniq ko‘llar va yashil vodiylar. Shveytsariya tabiatni sevuvchilar uchun ajoyib manzil.",
-place:"Matterhorn tog‘i",
-placeImage:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=85",
-placeDescription:"Alp tog‘larining eng mashhur cho‘qqilaridan biri. Uning shakli va atrofidagi tabiat manzarasi nihoyatda betakror."
-},
-dubai:{
-name:"Dubay",tag:"UNITED ARAB EMIRATES",
-image:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
-description:"Zamonaviy osmono‘par binolar, hashamatli arxitektura va sahro manzaralari. Dubay kelajak va an'analar uyg‘unlashgan shahar.",
-place:"Burj Khalifa — Dubay",
-placeImage:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
-placeDescription:"Dunyodagi eng baland bino sifatida tanilgan Burj Khalifa Dubay osmonining eng mashhur ramzidir."
-}
+  turkey: {
+    name: "Turkiya",
+    tag: "ISTANBUL · CAPPADOCIA",
+    image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1800&q=85",
+    description: "Sharq va G‘arb uchrashadigan, tarix va go‘zallik uyg‘unlashgan mamlakat. Istanbul ko‘chalari va Kapadokiyaning sehrli manzaralari seni kutmoqda.",
+    place: "Ayasofya — Istanbul",
+    placeImage: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1800&q=85",
+    placeDescription: "Istanbulning eng mashhur tarixiy obидаларидан бири. Асрлар давомида турли даврлар тарихини ўзида сақлаб келаётган бетакрор маскан."
+  },
+
+  germany: {
+    name: "Germaniya",
+    tag: "BERLIN · BAVARIA",
+    image: "https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1800&q=85",
+    description: "Tarixiy shaharlar, ajoyib arxitektura va betakror tabiat. Germaniya o‘zining madaniyati va go‘zal manzaralari bilan hayratga soladi.",
+    place: "Neuschwanstein qal'asi",
+    placeImage: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1800&q=85",
+    placeDescription: "Bavariya tog‘lari orasida joylashgan ertaknamo qal'a. Uning manzarasi xuddi ertaklar olamidan olingandek."
+  },
+
+  spain: {
+    name: "Ispaniya",
+    tag: "BARCELONA · MADRID",
+    image: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1800&q=85",
+    description: "Quyoshli ko‘chalar, rang-barang me'morchilik va iliq O‘rta yer dengizi muhiti. Ispaniya har bir sayohatchiga o‘zgacha taassurot beradi.",
+    place: "Sagrada Familia — Barselona",
+    placeImage: "https://images.unsplash.com/photo-1583779457094-ab6f5f4a3f2c?auto=format&fit=crop&w=1800&q=85",
+    placeDescription: "Barselonadagi mashhur bazilika o‘zining noyob me'morchiligi bilan shaharning eng taniqli ramzlaridan biridir."
+  },
+
+  france: {
+    name: "Fransiya",
+    tag: "PARIS · EIFFEL",
+    image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=85",
+    description: "Romantika, san'at va nafis me'morchilik mamlakati. Parijning go‘zal ko‘chalari va tarixiy obidalari o‘ziga maftun etadi.",
+    place: "Eyfel minorasi — Parij",
+    placeImage: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1800&q=85",
+    placeDescription: "Parijning eng mashhur ramzi. Shahar manzarasini tomosha qilish uchun dunyodagi eng taniqli joylardan biri."
+  },
+
+  greece: {
+    name: "Gretsiya",
+    tag: "SANTORINI · ATHENS",
+    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=85",
+    description: "Moviy dengiz, oppoq uylar va qadimiy tarix. Gretsiya o‘zining orollari va betakror quyosh botishi bilan mashhur.",
+    place: "Santorini oroli",
+    placeImage: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=1800&q=85",
+    placeDescription: "Oq uylar, moviy gumbazlar va Egey dengizining go‘zal manzarasi bilan mashhur orol."
+  },
+
+  switzerland: {
+    name: "Shveytsariya",
+    tag: "ALPS · LUCERNE",
+    image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=85",
+    description: "Qorli tog‘lar, tiniq ko‘llar va yashil vodiylar. Shveytsariya tabiatni sevuvchilar uchun ajoyib manzil.",
+    place: "Matterhorn tog‘i",
+    placeImage: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=85",
+    placeDescription: "Alp tog‘ларининг энг машҳур чўққиларидан бири. Унинг шакли ва атрофидаги табиат манзараси бетакрор."
+  },
+
+  dubai: {
+    name: "Dubay",
+    tag: "UNITED ARAB EMIRATES",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
+    description: "Zamonaviy osmono‘par binolar, hashamatli arxitektura va sahro manzaralari. Dubay kelajak va an'analar uyg‘unlashgan shahar.",
+    place: "Burj Khalifa — Dubay",
+    placeImage: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
+    placeDescription: "Dunyodagi eng baland bino sifatida tanilgan Burj Khalifa Dubayning eng mashhur ramzidir."
+  }
 };
 
-let currentCountry = "";
-let stamped = new Set();
+let currentCountry = null;
+let stamped = [];
 
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo({top:0,behavior:"smooth"});
-if(id==="passport") renderPassport();
+try {
+  const saved = JSON.parse(localStorage.getItem("umichaWorldStamps") || "[]");
+  if (Array.isArray(saved)) stamped = saved;
+} catch (error) {
+  stamped = [];
 }
 
-function makeCard(id){
-const c=countries[id];
-return <div class="destination" style="background-image:url('${c.image}')" onclick="openCountry('${id}')">
-<div class="destination-info"><h3>${c.name}</h3><p>${c.tag}</p></div></div>;
+function showPage(pageId) {
+  const pages = document.querySelectorAll(".page");
+
+  pages.forEach(function(page) {
+    page.classList.remove("active");
+  });
+
+  const selected = document.getElementById(pageId);
+
+  if (!selected) return;
+
+  selected.classList.add("active");
+  window.scrollTo(0, 0);
+
+  if (pageId === "passport") {
+    renderPassport();
+  }
 }
 
-function renderCards(){
-const cards=Object.keys(countries).map(makeCard).join("");
-document.getElementById("homeGrid").innerHTML=cards;
-document.getElementById("travelGrid").innerHTML=cards;
-}
+function createCards() {
+  const homeGrid = document.getElementById("homeGrid");
+  const travelGrid = document.getElementById("travelGrid");
 
-function openCountry(id){
-currentCountry=id;
-const c=countries[id];
-document.getElementById("countryHero").style.backgroundImage=url('${c.image}');
-document.getElementById("countryName").textContent=c.name;
-document.getElementById("countryDescription").textContent=c.description;
-showPage("country");
-}
-
-function openLandmark(){
-const c=countries[currentCountry];
-document.getElementById("landmarkHero").style.backgroundImage=url('${c.placeImage}');
-document.getElementById("landmarkName").textContent=c.place;
-document.getElementById("landmarkDescription").textContent=c.placeDescription;
-showPage("landmark");
-}
-
-function stampCountry(){
-stamped.add(currentCountry);
-renderPassport();
-showPage("passport");
-}
-
-function renderPassport(){
-  const grid = document.getElementById("passportGrid");
-
-  grid.innerHTML = Object.keys(countries).map(id => {
+  Object.keys(countries).forEach(function(id) {
     const c = countries[id];
-    const done = stamped.has(id);
 
-    return 
-      <div class="stamp ${done ? "done" : ""}">
-        ${done
-          ? '<div class="stamp-icon">✦ ✓ ✦</div>'
-          : '<div style="font-size:23px;color:#a78d5e">◇</div>'
-        }
-        <strong>${c.name}</strong>
-        <small>${done ? "MUHR BOSILDI · UMICHA" : "KUTILMOQDA"}</small>
-      </div>
-    ;
-  }).join("");
+    const card = document.createElement("div");
+    card.className = "destination";
+    card.style.backgroundImage = "url('" + c.image + "')";
+    card.dataset.country = id;
+
+    const info = document.createElement("div");
+    info.className = "destination-info";
+
+    const title = document.createElement("h3");
+    title.textContent = c.name;
+
+    const subtitle = document.createElement("p");
+    subtitle.textContent = c.tag;
+
+    info.appendChild(title);
+    info.appendChild(subtitle);
+    card.appendChild(info);
+
+    homeGrid.appendChild(card);
+
+    const secondCard = card.cloneNode(true);
+    travelGrid.appendChild(secondCard);
+  });
 }
 
-renderCards();
-renderPassport();
-</script>
-</body>
-</html>
+function openCountry(id) {
+  const c = countries[id];
+
+  if (!c) return;
+
+  currentCountry = id;
+
+  document.getElementById("countryHero").style.backgroundImage =
+    "url('" + c.image + "')";
