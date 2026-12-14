@@ -295,16 +295,23 @@ showPage("passport");
 }
 
 function renderPassport(){
-const grid=document.getElementById("passportGrid");
-grid.innerHTML=Object.keys(countries).map(id=>{
-const c=countries[id];
-const done=stamped.has(id);
-return <div class="stamp ${done?"done":""}">
-${done?'<div class="stamp-icon">✦ ✓ ✦</div>':'<div style="font-size:23px;color:#a78d5e">✧</div>'}
-<strong>${c.name}</strong>
-<small>${done?"MUHR BOSILDI · UMICHA":"KUTILMOQDA"}</small>
-</div>;
-}).join("");
+  const grid = document.getElementById("passportGrid");
+
+  grid.innerHTML = Object.keys(countries).map(id => {
+    const c = countries[id];
+    const done = stamped.has(id);
+
+    return 
+      <div class="stamp ${done ? "done" : ""}">
+        ${done
+          ? '<div class="stamp-icon">✦ ✓ ✦</div>'
+          : '<div style="font-size:23px;color:#a78d5e">◇</div>'
+        }
+        <strong>${c.name}</strong>
+        <small>${done ? "MUHR BOSILDI · UMICHA" : "KUTILMOQDA"}</small>
+      </div>
+    ;
+  }).join("");
 }
 
 renderCards();
