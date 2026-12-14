@@ -451,9 +451,7 @@ footer {
     </div>
     <div id="travelGrid" class="destination-grid"></div>
   </div>
-</section>
-
-<section id="country" class="page">
+</section><section id="country" class="page">
   <div id="countryHero" class="country-hero">
     <div class="country-content">
       <div class="eyebrow">YOUR NEXT DESTINATION</div>
@@ -666,4 +664,91 @@ function openCountry(id) {
   currentCountry = id;
 
   document.getElementById("countryHero").style.backgroundImage =
-    "url('" + c.image + "')";
+    "url('" + c.image + "')";document.getElementById("countryName").textContent = c.name;
+  document.getElementById("countryDescription").textContent = c.description;
+
+  showPage("country");
+}
+
+function openLandmark() {
+  if (!currentCountry) return;
+
+  const c = countries[currentCountry];
+
+  document.getElementById("landmarkHero").style.backgroundImage =
+    "url('" + c.placeImage + "')";
+
+  document.getElementById("landmarkName").textContent = c.place;
+  document.getElementById("landmarkDescription").textContent = c.placeDescription;
+
+  showPage("landmark");
+}
+
+function stampCountry() {
+  if (!currentCountry) return;
+
+  if (!stamped.includes(currentCountry)) {
+    stamped.push(currentCountry);
+  }
+
+  try {
+    localStorage.setItem("umichaWorldStamps", JSON.stringify(stamped));
+  } catch (error) {
+    console.log("Muhrni saqlash imkoni bo‘lmadi.");
+  }
+
+  openLandmark();
+}
+
+function renderPassport() {
+  const grid = document.getElementById("passportGrid");
+  grid.innerHTML = "";
+
+  Object.keys(countries).forEach(function(id) {
+    const c = countries[id];
+    const done = stamped.includes(id);
+
+    const stamp = document.createElement("div");
+    stamp.className = done ? "stamp done" : "stamp";
+
+    const icon = document.createElement("div");
+    icon.className = "stamp-icon";
+    icon.textContent = done ? "✦ ✓ ✦" : "◇";
+
+    const name = document.createElement("strong");
+    name.textContent = c.name;
+
+    const status = document.createElement("small");
+    status.textContent = done ? "MUHR BOSILDI · UMICHA" : "KUTILMOQDA";
+
+    stamp.appendChild(icon);
+    stamp.appendChild(name);
+    stamp.appendChild(status);
+
+    grid.appendChild(stamp);
+  });
+}
+
+document.addEventListener("click", function(event) {
+  const pageButton = event.target.closest("[data-page]");
+
+  if (pageButton) {
+    showPage(pageButton.dataset.page);
+    return;
+  }
+
+  const countryCard = event.target.closest("[data-country]");
+
+  if (countryCard) {
+    openCountry(countryCard.dataset.country);
+  }
+});
+
+document.getElementById("stampButton").addEventListener("click", stampCountry);
+
+createCards();
+renderPassport();
+</script>
+
+</body>
+</html>
